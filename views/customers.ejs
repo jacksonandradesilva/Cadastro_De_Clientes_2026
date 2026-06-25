@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <script type ="text/javascript" src="/javascript/scripts.js"></script>
+  </head>
+  <body>
+    <main class="customers-page">
+      <header class="customers-header">
+        <div>
+          <h1><%= title %></h1>
+          <p class="customers-subtitle">Gerencie os dados dos seus clientes com rapidez e seguranca.</p>
+        </div>
+        <a class="btn btn-primary" href="/customers/new" target="_self">Cadastrar Novo Cliente</a>
+      </header>
+
+      <section class="customers-metrics" aria-label="Resumo de clientes">
+        <article class="metric-card">
+          <span class="metric-label">Total de clientes</span>
+          <strong class="metric-value"><%= summary ? summary.totalCustomers : data.length %></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Exibindo agora</span>
+          <strong class="metric-value"><%= data.length %></strong>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Resultado da busca</span>
+          <strong class="metric-value"><%= summary ? summary.filteredCount : data.length %></strong>
+        </article>
+      </section>
+
+      <section class="filters-card" aria-label="Filtros da listagem">
+        <form method="GET" action="/customers" class="filters-form">
+          <label for="search" class="search-label">Buscar por nome, email ou telefone</label>
+          <div class="filters-row">
+            <input
+              type="text"
+              id="search"
+              name="search"
+              class="search-input"
+              value="<%= summary ? summary.search : '' %>"
+              placeholder="Digite para filtrar clientes"
+            />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a href="/customers" class="btn btn-outline">Limpar</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="table-card" aria-label="Tabela de clientes">
+        <div class="table-responsive">
+          <table class="customers-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Endereco</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Acoes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% if (data.length === 0) { %>
+                <tr>
+                  <td colspan="6" class="empty-state">Nenhum cliente cadastrado ate o momento.</td>
+                </tr>
+              <% } %>
+              <% for(let i=0; i < data.length; i++){ %>
+                <tr>
+                  <td><%= data[i].id %></td>
+                  <td><%= data[i].name %></td>
+                  <td><%= data[i].address %></td>
+                  <td><%= data[i].phone %></td>
+                  <td><%= data[i].email %></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="btn btn-outline" onclick="window.location.href='/customers/new/<%= data[i].id %>';">Editar</button>
+                      <button class="btn btn-danger" onclick="deleteCustomer(<%= data[i].id %>)">Excluir</button>
+                    </div>
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <% if (summary && summary.totalPages > 1) { %>
+        <nav class="pagination" aria-label="Paginacao da tabela de clientes">
+          <% const previousPage = summary.page - 1; %>
+          <% const nextPage = summary.page + 1; %>
+          <% const searchQuery = summary.search ? '&search=' + encodeURIComponent(summary.search) : ''; %>
+
+          <% if (summary.page > 1) { %>
+            <a class="btn btn-outline" href="/customers?page=<%= previousPage %><%= searchQuery %>">Anterior</a>
+          <% } else { %>
+            <span class="btn btn-outline btn-disabled">Anterior</span>
+          <% } %>
+
+          <span class="pagination-info">Pagina <strong><%= summary.page %></strong> de <strong><%= summary.totalPages %></strong></span>
+
+          <% if (summary.page < summary.totalPages) { %>
+            <a class="btn btn-outline" href="/customers?page=<%= nextPage %><%= searchQuery %>">Proxima</a>
+          <% } else { %>
+            <span class="btn btn-outline btn-disabled">Proxima</span>
+          <% } %>
+        </nav>
+      <% } %>
+    </main>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <main class="form-page">
+      <header class="form-header">
+        <div>
+          <h1><%= title %></h1>
+          <p class="form-subtitle">Preencha os dados com atencao para manter o cadastro completo e organizado.</p>
+        </div>
+        <a class="btn btn-outline" href="/customers" target="_self">Voltar para listagem</a>
+      </header>
+
+      <section class="form-card" aria-label="Formulario de cliente">
+        <form method="post" action="/customers/new" class="customer-form">
+          <input type="hidden" name="id" value="<%= customer.id || '' %>">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Nome completo</label>
+              <input id="name" type="text" name="name" value="<%= customer.name || '' %>" required placeholder="Ex.: Maria Oliveira">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefone</label>
+              <input id="phone" type="text" name="phone" value="<%= customer.phone || '' %>" required placeholder="Ex.: (11) 98888-7777">
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="address">Endereco</label>
+              <input id="address" type="text" name="address" value="<%= customer.address || '' %>" required placeholder="Rua, numero, bairro e cidade">
+            </div>
+
+            <div class="form-group form-group-full">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" value="<%= customer.email || '' %>" required placeholder="cliente@email.com">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit"><%= customer.id ? 'Salvar Alteracoes' : 'Cadastrar Cliente' %></button>
+            <a class="btn btn-outline" href="/customers" target="_self">Cancelar</a>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
